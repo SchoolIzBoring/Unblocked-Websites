@@ -145,6 +145,12 @@ margin-top: 5px;
 border-radius: 50px;
 }
 
+.scramjet-launch {
+  display: block;
+  margin: 8px 10px 0 0;
+  text-align: center;
+}
+
 @media (min-width: 320px) and (max-width: 768px) {
 #quickMenu {
 width: 56%;

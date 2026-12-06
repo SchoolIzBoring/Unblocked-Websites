@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unblocked Websites | Browser</title>
+    <link rel="icon" type="image/png" href="images/uw.png" sizes="16x16" />
+    <link rel="stylesheet" href="./css/browser.css" />
+  </head>
+  <body>
+    <header class="browser-header">
+      <a class="brand" href="index.html">
+        <img src="./images/uw.png" alt="" width="40" height="40" />
+        <span>Unblocked Websites</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="proxies.html">Proxies</a>
+        <a href="index.html">Home</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="browser-controls" aria-labelledby="browser-title">
+        <h1 id="browser-title">Scramjet Browser</h1>
+        <p>Search DuckDuckGo or open one of the proxy sites listed on this site.</p>
+        <form id="address-form">
+          <label class="sr-only" for="address">URL or search</label>
+          <input
+            id="address"
+            name="address"
+            type="text"
+            autocomplete="url"
+            placeholder="Search DuckDuckGo or enter a URL"
+            required
+          />
+          <button type="submit">Go</button>
+        </form>
+        <div class="proxy-launcher">
+          <label for="proxy-picker">Listed proxy</label>
+          <select id="proxy-picker">
+            <option value="">Loading proxy list…</option>
+          </select>
+          <button id="open-proxy" type="button" disabled>Open in browser</button>
+          <button id="fullscreen-toggle" type="button" aria-pressed="false" disabled>
+            Fullscreen
+          </button>
+        </div>
+        <p id="browser-status" role="status" aria-live="polite">Starting Scramjet…</p>
+      </section>
+
+      <div id="tab-bar" role="tablist" aria-label="Browser tabs">
+        <button id="new-tab" type="button" aria-label="Open a new tab">+</button>
+      </div>
+      <div id="browser-views">
+        <iframe
+          id="browser-frame"
+          title="Scramjet web browser"
+          src="about:blank"
+          tabindex="0"
+          allow="autoplay; clipboard-read; clipboard-write; cross-origin-isolated; encrypted-media; fullscreen; gamepad; pointer-lock; picture-in-picture; screen-wake-lock"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </main>
+    <script src="/scramjet/scramjet.js"></script>
+    <script src="/controller/controller.api.js"></script>
+    <script type="module" src="./js/scramjet-browser.js"></script>
+  </body>
+</html>

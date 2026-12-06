@@ -1,0 +1,21 @@
+{
+  "name": "unblocked-websites",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n web,wisp \"vite --host 0.0.0.0 --port 8080 --strictPort\" \"node wisp-server.js\"",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@mercuryworkshop/libcurl-transport": "2.0.6",
+    "@mercuryworkshop/scramjet": "2.1.0",
+    "@mercuryworkshop/scramjet-controller": "0.1.0",
+    "@mercuryworkshop/scramjet-utils": "^0.1.0",
+    "@mercuryworkshop/wisp-js": "0.5.4"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5",
+    "vite": "7.3.8",
+    "vite-plugin-static-copy": "3.1.6"
+  }
+}
