@@ -1,0 +1,240 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background: #1c1c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.browser-header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #0dd7f2;
+  background: #111;
+}
+
+.brand,
+.browser-header nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.browser-header nav a {
+  color: #0dd7f2;
+  text-decoration: none;
+}
+
+main {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.browser-controls {
+  padding: 16px 20px;
+  background: #222;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.browser-controls p {
+  margin: 8px 0;
+  color: #ccc;
+}
+
+#address-form,
+.proxy-launcher,
+.game-launcher {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#address,
+#proxy-picker {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  color: #fff;
+  background: #151515;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+
+.proxy-launcher {
+  align-items: center;
+}
+
+.proxy-launcher label {
+  white-space: nowrap;
+}
+
+.game-launcher {
+  flex-wrap: wrap;
+}
+
+.game-service-note {
+  font-size: 0.9rem;
+}
+
+button {
+  padding: 9px 14px;
+  color: #111;
+  background: #0dd7f2;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+#browser-status {
+  min-height: 1.2em;
+}
+
+#browser-status.error {
+  color: #ff8e8e;
+}
+
+#browser-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 55vh;
+  border: 0;
+  background: #fff;
+}
+
+#tab-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 42px;
+  padding: 5px 8px 0;
+  overflow-x: auto;
+  background: #151515;
+  border-bottom: 1px solid #444;
+}
+
+.browser-tab {
+  display: flex;
+  flex: 0 1 220px;
+  min-width: 90px;
+  max-width: 220px;
+  align-items: center;
+  border-radius: 4px 4px 0 0;
+  background: #292929;
+}
+
+.browser-tab.active {
+  background: #3a3a3a;
+}
+
+.browser-tab-select,
+.browser-tab-close,
+#new-tab {
+  color: #fff;
+  background: transparent;
+}
+
+.browser-tab-select {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 8px 10px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-tab-close {
+  padding: 7px 10px;
+}
+
+#new-tab {
+  min-width: 34px;
+  padding: 5px 10px;
+  font-size: 1.2rem;
+}
+
+#browser-views {
+  display: flex;
+  flex: 1;
+  min-height: 55vh;
+  background: #fff;
+}
+
+#browser-views iframe {
+  display: none;
+  flex: 1;
+  width: 100%;
+  min-height: 55vh;
+  border: 0;
+  background: #fff;
+}
+
+#browser-views iframe.active {
+  display: block;
+}
+
+#browser-views iframe:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .browser-header {
+    padding-inline: 12px;
+  }
+
+  .browser-controls {
+    padding-inline: 12px;
+  }
+
+  .proxy-launcher {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .game-launcher button {
+    flex: 1 1 180px;
+  }
+}
