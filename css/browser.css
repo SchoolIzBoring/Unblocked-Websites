@@ -65,7 +65,8 @@ h1 {
 }
 
 #address-form,
-.proxy-launcher {
+.proxy-launcher,
+.game-launcher {
   display: flex;
   gap: 8px;
   margin-top: 10px;
@@ -88,6 +89,14 @@ h1 {
 
 .proxy-launcher label {
   white-space: nowrap;
+}
+
+.game-launcher {
+  flex-wrap: wrap;
+}
+
+.game-service-note {
+  font-size: 0.9rem;
 }
 
 button {
@@ -223,5 +232,9 @@ button:disabled {
   .proxy-launcher {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .game-launcher button {
+    flex: 1 1 180px;
   }
 }

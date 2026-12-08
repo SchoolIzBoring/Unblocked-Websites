@@ -45,6 +45,14 @@
             Fullscreen
           </button>
         </div>
+        <div class="game-launcher" aria-label="Game services">
+          <button id="open-xbox" type="button">Xbox Cloud Gaming</button>
+          <button id="open-geforce-now" type="button">GeForce NOW / Epic linking</button>
+        </div>
+        <p class="game-service-note">
+          Link Epic through GeForce NOW’s official Connect flow. Embedded play and sign-in
+          depend on each service’s iframe support.
+        </p>
         <p id="browser-status" role="status" aria-live="polite">Starting Scramjet…</p>
       </section>
 
@@ -57,7 +65,7 @@
           title="Scramjet web browser"
           src="about:blank"
           tabindex="0"
-          allow="autoplay; clipboard-read; clipboard-write; cross-origin-isolated; encrypted-media; fullscreen; gamepad; pointer-lock; picture-in-picture; screen-wake-lock"
+          allow="autoplay; clipboard-read; clipboard-write; cross-origin-isolated; encrypted-media; fullscreen; gamepad; microphone; pointer-lock; picture-in-picture; screen-wake-lock; storage-access"
           allowfullscreen
         ></iframe>
       </div>

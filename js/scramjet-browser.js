@@ -13,6 +13,8 @@ const addressInput = document.querySelector("#address");
 const proxyPicker = document.querySelector("#proxy-picker");
 const openProxyButton = document.querySelector("#open-proxy");
 const fullscreenButton = document.querySelector("#fullscreen-toggle");
+const xboxButton = document.querySelector("#open-xbox");
+const geforceNowButton = document.querySelector("#open-geforce-now");
 const browserFrame = document.querySelector("#browser-frame");
 const browserViews = document.querySelector("#browser-views");
 const tabBar = document.querySelector("#tab-bar");
@@ -92,39 +94,6 @@ class TargetBlankTabsPlugin extends ManagedPlugin {
             }
           }
         );
-
-        const proxyPermissions = [
-          "autoplay",
-          "clipboard-read",
-          "clipboard-write",
-          "cross-origin-isolated",
-          "encrypted-media",
-          "fullscreen",
-          "gamepad",
-          "pointer-lock",
-          "picture-in-picture",
-          "screen-wake-lock",
-        ].join("; ");
-        const grantFramePermissions = () => {
-          for (const childFrame of proxyWindow.document.querySelectorAll("iframe")) {
-            const existing = new Set(
-              (childFrame.getAttribute("allow") ?? "")
-                .split(";")
-                .map((permission) => permission.trim())
-                .filter(Boolean)
-            );
-            for (const permission of proxyPermissions.split("; ")) {
-              existing.add(permission);
-            }
-            childFrame.setAttribute("allow", [...existing].join("; "));
-          }
-        };
-        grantFramePermissions();
-        const observer = new proxyWindow.MutationObserver(grantFramePermissions);
-        observer.observe(proxyWindow.document, {
-          childList: true,
-          subtree: true,
-        });
 
         client.Proxy("window.open", {
           apply: (context) => {
@@ -300,9 +269,11 @@ function openInternalTab(url, iframe, openerWindow, windowName, isPopup = false)
     "encrypted-media",
     "fullscreen",
     "gamepad",
+    "microphone",
     "pointer-lock",
     "picture-in-picture",
     "screen-wake-lock",
+    "storage-access",
   ].join("; ");
   tab.iframe.allowFullscreen = true;
   tab.iframe.tabIndex = 0;
@@ -499,6 +470,14 @@ document.addEventListener("fullscreenchange", () => {
 
 newTabButton.addEventListener("click", () => {
   if (controller) openInternalTab("https://duckduckgo.com/");
+});
+
+xboxButton.addEventListener("click", () => {
+  if (controller) openInternalTab("https://www.xbox.com/play");
+});
+
+geforceNowButton.addEventListener("click", () => {
+  if (controller) openInternalTab("https://play.geforcenow.com/");
 });
 
 document.addEventListener("keydown", (event) => {
